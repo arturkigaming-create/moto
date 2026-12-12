@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Moto X3M</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000;
+      display: flex;
+      flex-direction: column;
+    }
+    iframe {
+      flex-grow: 1;
+      width: 100%;
+      border: none;
+    }
+    .bar {
+      background-color: #1a1a1a;
+      padding: 10px;
+      text-align: right;
+    }
+    .fs-btn {
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <iframe id="gameFrame" allowfullscreen></iframe>
+  
+  <div class="bar">
+    <button class="fs-btn" onclick="goFullscreen()">⛶ Fullscreen</button>
+  </div>
+
+  <script>
+    var p1 = "https://";
+    var p2 = "moto3xmbike";
+    var p3 = ".github.io/";
+    document.getElementById("gameFrame").src = p1 + p2 + p3;
+
+    function goFullscreen() {
+      var elem = document.getElementById("gameFrame");
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      }
+    }
+  </script>
+
+</body>
+</html>
